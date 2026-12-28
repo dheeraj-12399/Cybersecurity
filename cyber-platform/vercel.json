@@ -1,0 +1,1 @@
+{"buildCommand":"if [ -n \"$SUPABASE_URL\" ]; then printf \"window.CFG={url:'%s',key:'%s'};\" \"$SUPABASE_URL\" \"$SUPABASE_ANON_KEY\" > public/config.js; fi","outputDirectory":"public"}

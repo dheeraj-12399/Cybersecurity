@@ -1,0 +1,8 @@
+body{background:radial-gradient(900px 500px at 85% -5%,#2d493966,transparent),radial-gradient(700px 500px at 30% 110%,#d6bd8322,transparent),var(--bg);background-attachment:fixed}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.card,details{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--card) 82%,transparent)}
+#app>*{animation:in .35s ease-out}@keyframes in{from{opacity:0}}
+.hero{min-height:45vh;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:0}
+.pal button{min-width:44px;margin:3px}.pal .done{background:var(--gold);color:var(--bg)}.pal .mark{border-style:dashed;border-width:3px}
+#clock{font-size:1.6rem;color:var(--gold)}fieldset label{padding:9px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}

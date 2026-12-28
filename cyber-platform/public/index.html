@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersecurity Mastery: 12-month career plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141a17;--card:#1c2520;--ink:#f0eadb;--mute:#a9b7a4;--gold:#d6bd83;--line:#35433a}
+[data-theme=light]{--bg:#eef0e8;--card:#fbfaf5;--ink:#1d2721;--mute:#546553;--gold:#806420;--line:#cdd4c6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:2.3rem}a{color:var(--gold)}
+nav{position:fixed;inset:0 auto 0 0;width:220px;padding:20px;border-right:1px solid var(--line);overflow:auto}
+nav a{display:block;padding:7px 10px;text-decoration:none;color:var(--mute);border-radius:6px}nav a.on{background:var(--card);color:var(--gold)}
+main{margin-left:220px;padding:24px 32px;max-width:1000px}
+.card,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.grid>*{margin:0}
+button,input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 12px}
+button{cursor:pointer;border-color:var(--gold)}textarea{width:100%;min-height:110px}:focus-visible{outline:2px solid var(--gold)}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+label{display:block}small{color:var(--mute)}
+@media(max-width:800px){nav{position:sticky;top:0;width:auto;display:flex;background:var(--bg);z-index:2;padding:8px;border-bottom:1px solid var(--line)}nav a{white-space:nowrap}main{margin:0;padding:16px}}
+@media print{nav,button{display:none}main{margin:0}:root,[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--gold:#000;--line:#999}}
+</style>
+<link rel="stylesheet" href="cloud.css">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="app"></main>
+<script>
+const L=s=>s.trim().split('\n').map(x=>x.split('|'));
+/* Phase: title|months|prerequisite|mini-project|completion test */
+const P=L(`Foundations|1–2|Basic computer use|Python log parser that flags repeated failed logins in a sample log|Explain what happens after typing a URL, and use Linux without notes
+Web and application security|3–4|Foundations|Run Juice Shop locally and report 5 findings|Solve 20 PortSwigger apprentice labs and explain each fix
+Secure development|5–6|Web security, Java or Python, Git|CI pipeline that fails on a vulnerable dependency or leaked secret|Threat model and harden your own API
+Cloud security|7–8|Networking, Linux, secure development|Least-privilege AWS lab with audit logging|Justify every permission in your lab
+Practical security|9–10|Phases 1–4|Scan and report on your own virtual machines|Finish 10 CTF tasks and one full report
+AI security and career|11–12|APIs, web security, Python|LLM app with a prompt-injection test suite|Portfolio, resume and 5 mock interviews done`);
+/* Topics per phase: name|concept|why|exercise */
+const T=[`Networks, TCP/IP|Layers, addresses and ports move data between hosts|Attacks and defences travel over networks|Capture your own ping and TCP handshake
+DNS, HTTP, HTTPS|Name lookup, web requests, and TLS encryption|Most applications depend on them|Use dig and curl -v on example.com
+Linux|Files, users, permissions, processes|Servers commonly run Linux|Create users and set file permissions
+Windows|Accounts, registry, services, event logs|Company endpoints often use it|Find your own logon events in Event Viewer
+Command line|Control a system with text commands|Fast, repeatable investigation|Filter a log with grep or Select-String
+Python|Scripting and automation|Builds your own security tools|Write a file hash checker
+Java security|Type safety, validation, safe libraries|Widely used in enterprise apps|Validate inputs in a Java program
+SQL and databases|Tables, queries, keys, privileges|Data is what attackers want|Write joins and a read-only role
+Git and GitHub|Version history and collaboration|Portfolio and secret hygiene|Make a branch and pull request
+Operating systems|Processes, memory, files, isolation|Privilege rules live here|Inspect processes and their owners`,
+`Web architecture|Browser, server, API and database|Shows where trust boundaries are|Draw the flow of a login
+Requests and responses|Methods, headers, status codes|Testing means reading traffic|Replay a request in Burp
+Cookies and sessions|State kept across requests|Stolen sessions mean stolen accounts|Check HttpOnly, Secure, SameSite
+Authentication and authorization|Who you are versus what you may do|Confusing them causes breaches|Test two roles in a lab app
+OWASP Top 10|List of major web application risks|Shared vocabulary for teams|Map Juice Shop findings to it
+SQL injection|Input changes a query's meaning|Can expose a whole database|PortSwigger lab, then fix with parameters
+Cross-site scripting|Untrusted data runs as script in a browser|Can act as the victim|Lab, then apply output encoding
+CSRF|Another site triggers a logged-in action|Changes data without consent|Add CSRF tokens to a form
+SSRF|Server is tricked into fetching a URL|Can reach internal services|Lab, then add an allowlist
+IDOR and access control|Changing an ID reveals others' data|Very common and serious|Add ownership checks
+API security|Protecting endpoints, tokens and data|Apps and mobiles rely on APIs|Test object-level authorization
+Burp Suite and Academy|Intercepting proxy and guided labs|Core AppSec skill|Use Proxy and Repeater in 5 labs`,
+`Secure Python and Java|Coding that resists misuse|Prevents bugs early|Review and refactor one module
+Input validation|Accept only expected data|Limits attack input|Write schema validation
+Password security|Salted slow hashing such as Argon2 or bcrypt|Limits damage from leaks|Hash and verify a password
+Secure authentication|MFA, rate limits, safe tokens|Protects accounts|Add lockout or rate limiting
+Threat modelling|Ask what can go wrong, for example with STRIDE|Finds design flaws|Model your project
+SAST and DAST|Testing code versus a running app|They catch different bugs|Run Semgrep and OWASP ZAP locally
+Dependency scanning|Find known flaws in libraries|You ship their bugs too|Run pip-audit or Dependency-Check
+Secrets management|Keep keys out of code|Leaked keys are abused quickly|Scan a repo with gitleaks
+Docker security|Small images, non-root users|Limits a compromise|Harden a Dockerfile and scan with Trivy
+Secure CI/CD|Protected, automated build and release|The pipeline holds power|Add checks in GitHub Actions
+Application testing|Planned checks of security requirements|Proves controls work|Write tests for forbidden access`,
+`Cloud fundamentals|Rented compute and shared responsibility|Know which part you secure|Make a responsibility table
+AWS basics|EC2, S3, Lambda, regions|Common platform|Host a private test bucket
+IAM and least privilege|Identities get only needed permissions|Identity is the main boundary|Write a narrow policy
+VPC and networking|Subnets, routes, security groups|Controls exposure|Build a public and private subnet
+Encryption|Protect data at rest and in transit|Limits disclosure|Enable KMS encryption
+Logging and monitoring|Record and alert on activity|You cannot respond unseen|Set a CloudTrail alarm
+Cloud architecture|Layered, resilient design|Avoids single points of failure|Diagram and review your lab
+Container security|Secure images, runtime and access|Containers run modern apps|Scan an image
+Misconfiguration detection|Find risky settings|A frequent cause of exposure|Run Prowler on your own account`,
+`Ethical hacking basics|Scope, written permission, rules|Testing without permission is illegal|Write a scope for your lab
+Vulnerability assessment|Find and rank weaknesses|Guides fixing|Assess a deliberately vulnerable VM
+Nmap|Host and service discovery|Shows attack surface|Scan your own VM
+Wireshark|Packet analysis|Shows what really happened|Filter HTTP and DNS in your capture
+Advanced Burp|Intruder, extensions, session handling|Faster, deeper testing|Solve practitioner labs
+Log analysis|Spot patterns in records|Detects attacks|Investigate a sample log
+Vulnerability reporting|Evidence, impact, fix|Findings must get fixed|Write one report
+CTF challenges|Legal puzzle targets|Builds problem solving|Try picoCTF web tasks
+Incident response|Prepare, detect, contain, recover, learn|Limits damage|Run a tabletop drill
+Assessment documentation|Scope, method, results, limits|Makes work trustworthy|Create a report template`,
+`AI security basics|Threats to models, data and apps|AI is now part of products|Map trust boundaries
+Prompt injection|Untrusted text overrides intent|Can misuse tools and data|Attack your own chatbot
+Sensitive data leakage|Output reveals private data|Privacy and legal harm|Plant fake secrets and test
+LLM application security|Treat model output as untrusted|It can carry attacks onward|Validate output before use
+RAG security|Retrieved documents and permissions|Poisoned or private text can surface|Filter retrieval by user
+Tool and agent security|Limit what agents can do|Mistakes become actions|Require approval for writes
+Secure AI development|Test, log and limit AI features|Reduces repeat failures|Build an evaluation set
+Portfolio|Evidence of your skills|Employers can check it|Publish 4 project READMEs
+Resume|One page of relevant evidence|Gets you shortlisted|Write result-based bullets
+Interviews and mocks|Explaining clearly under questions|Shows real understanding|Record 2-minute English answers
+Job applications|Targeted, tracked applications|Consistency matters|Tailor and log 5 a week`].map(L);
+const all=T.flatMap((t,p)=>t.map(x=>({p,n:x[0],c:x[1],w:x[2],e:x[3]})));
+const HQ=`Tell me about yourself.
+Why application security?
+Describe a problem you solved and how.
+Tell me about a mistake and what you learned.
+Where do you want to be in three years?
+Scenario: you find a critical bug a day before release. What do you do?
+Scenario: a secret was pushed to GitHub. What are your steps?
+Scenario: an S3 bucket is public. How do you respond?
+Scenario: a developer rejects your finding. How do you handle it?
+Scenario: your AI assistant leaks another user's data. What next?
+Code (Python): count failed logins per IP from a list of log lines.
+Code (Java): check whether brackets are balanced using a stack.
+Code (Python): allow a URL only if its host is on an allowlist.
+Code (Java): write a parameterized query to find a user by email.
+Project: explain your architecture and its biggest risk.
+Project: how did you test authorization?`.split('\n');
+const IQ=[...HQ.map(q=>({q,a:'Use: situation, action, result. For code, state edge cases and complexity.'})),...all.slice(0,-4).flatMap(t=>[{q:`Explain ${t.n} and why it matters.`,a:t.c+'. '+t.w+'.'},{q:`How would you practise or demonstrate ${t.n} safely?`,a:t.e+', only on systems you own or may test.'}])];
+const R=L(`Professor Messer|https://www.youtube.com/@professormesser|Network+ and Security+ theory|1|Free videos, paid notes
+Practical Networking|https://www.youtube.com/@PracticalNetworking|How networks work|1|Free videos, paid courses
+NetworkChuck|https://www.youtube.com/@NetworkChuck|Linux and networking motivation|1|Free videos
+TryHackMe|https://tryhackme.com|Guided beginner rooms|1, 2, 5|Free and paid
+PortSwigger Academy|https://portswigger.net/web-security|Web vulnerabilities and labs|2, 3|Free
+OWASP|https://owasp.org|Standards and testing guides|2, 3, 6|Free
+Juice Shop|https://owasp.org/www-project-juice-shop/|Vulnerable practice app|2, 3|Free, open source
+TechWorld with Nana|https://www.youtube.com/@TechWorldwithNana|Docker and CI/CD|3, 4|Free videos, paid courses
+GitHub|https://github.com|Code and portfolio|1–6|Free and paid
+AWS Skill Builder|https://skillbuilder.aws|AWS training|4|Free and paid
+HackerSploit|https://www.youtube.com/@HackerSploit|Testing tools|5|Free videos
+HTB Academy|https://academy.hackthebox.com|Structured modules|5|Free and paid
+picoCTF|https://picoctf.org|Beginner CTFs|5|Free
+John Hammond|https://www.youtube.com/@_JohnHammond|CTFs and analysis|5|Free videos
+LiveOverflow|https://www.youtube.com/@LiveOverflow|Deeper exploitation ideas|5|Free videos
+IppSec|https://www.youtube.com/@ippsec|Machine walkthroughs|5|Free videos`);
+/* name|difficulty|time|skills|steps|testing|output */
+const J=L(`Secure web app and API|Medium|5 weeks|FastAPI or Spring Boot, PostgreSQL, Docker|Design roles and data; build CRUD; add hashed passwords and sessions or JWT; add ownership checks and rate limits; containerize|Automated forbidden-access tests, ZAP scan of localhost, fix and retest|Running API with a before and after security note
+Cloud security monitoring|Medium to hard|4 weeks|AWS IAM, CloudTrail, CloudWatch, KMS|Set a budget alert first; secure root with MFA; write narrow roles; enable logs and encryption; create alarms; delete resources after|Trigger harmless events and confirm each alert arrives|Diagram, policies and alert evidence
+AI security gateway|Hard|5 weeks|Python, FastAPI, an LLM API or local model|Proxy requests; authenticate users; redact fake secrets; allowlist tools; require approval for actions; log safely|Fixed set of injection and leakage cases; record pass rate|Gateway plus evaluation report
+Application security audit|Medium|2 weeks|Threat modelling, Burp, reporting|Write scope for your own app; map endpoints; test access, input and sessions; rate severity with CVSS; fix|Reproduce each finding, then verify the fix|Report: summary, scope, findings, severity, fixes, retest`);
+const C=L(`Application Security Engineer|Coding, web and API security|Review code, threat model, guide developers|Secure app and audit|Architecture review, tooling|Security+, then BSCP; CSSLP later
+Security Engineer|Networks, Linux, scripting|Build and run defences|Hardened lab|Detection and design|Security+
+Cloud Security Engineer|IAM, networks, logging|Secure cloud accounts|Monitoring project|Multi-account design|AWS Solutions Architect, then Security Specialty
+Penetration Tester|Web, networks, reporting|Authorized testing|Lab write-ups|Active Directory, chaining|eJPT, PNPT, OSCP
+SOC Analyst|Logs, networks, triage|Investigate alerts|Log analysis notes|Threat hunting|Security+
+Product Security Engineer|AppSec and product design|Secure the product life cycle|Threat models, CI checks|Program ownership|BSCP, CSSLP
+AI Security Engineer|AppSec and LLM systems|Test and secure AI features|AI gateway|Agent threat modelling|Security+ plus cloud or AI-specific study`);
+const S=[['Learn theory',40],['Practical labs',60],['Programming, CS and DSA',30],['Project',40],['Revision, English and interview',10]];
+let st={done:{},log:{},tests:[]},ok=true;
+const valid=o=>o&&typeof o.done=='object'&&o.done&&typeof o.log=='object'&&o.log&&Array.isArray(o.tests)&&Object.values(o.log).every(Number.isFinite)&&o.tests.every(t=>Number.isFinite(t.s)&&/^[\w /:-]{1,30}$/.test(t.n));
+try{const s=JSON.parse(localStorage.getItem('csm'));if(valid(s))st=s}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem('csm',JSON.stringify(st))}catch(e){ok=false}window.onSave?.()};
+const day=(d=new Date)=>d.toLocaleDateString('en-CA');
+const box=(k,t)=>`<label><input type="checkbox" data-k="${k}" ${st.done[k]?'checked':''}> ${t}</label>`;
+const pct=(a)=>a.length?Math.round(100*a.filter(k=>st.done[k]).length/a.length):0;
+const bar=v=>`<div class="bar" role="img" aria-label="${v}%"><i style="width:${v}%"></i></div>`;
+const tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const V={
+Dashboard(){const k=all.map((_,i)=>'t'+i),mon=new Date;mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+const week=Object.entries(st.log).filter(([d])=>d>=day(mon)&&d<=day()).reduce((a,x)=>a+x[1],0);
+let cur=T.findIndex((_,p)=>all.some((t,i)=>t.p==p&&!st.done['t'+i]));if(cur<0)cur=5;
+const n=k.filter(x=>st.done[x]).length,pr=J.filter((_,i)=>st.done['p'+i]).length;
+const ach=[[n>0,'First topic'],[n>=10,'10 topics'],[pr>0,'First project'],[week>=1080,'18-hour week'],[st.tests.some(t=>t.s>=80),'Scored 80%+'],[n==all.length,'Roadmap complete']];
+return`<h1>Your path to application security</h1><p>Learn, practise, build, test, explain, revise.</p>
+<div class="card"><h2>${pct(k)}% of topics complete</h2>${bar(pct(k))}<p>Current phase: ${cur+1}. ${P[cur][0]}. Projects: ${pr} done, ${J.length-pr} pending.</p></div>
+<div class="card">${P.map((p,i)=>{const v=pct(all.map((t,j)=>t.p==i?'t'+j:0).filter(Boolean));return`<p>Months ${p[1]}: ${p[0]} (${v}%)</p>${bar(v)}`}).join('')}</div>
+<div class="grid"><div class="card"><h3>Today: ${st.log[day()]||0} of 180 minutes</h3>${bar(Math.min(100,(st.log[day()]||0)/1.8))}<p><input id="min" type="number" min="1" max="600" value="30" aria-label="Minutes"> <button data-a="log">Add study time</button></p><p>This week: ${(week/60).toFixed(1)} of 18 hours</p></div>
+<div class="card"><h3>Achievements</h3>${ach.map(a=>`<p>${a[0]?'✓':'○'} ${a[1]}</p>`).join('')}</div>
+<div class="card"><h3>Monthly milestones</h3>${Array.from({length:12},(_,i)=>box('m'+i,`Month ${i+1} goals and exam done`)).join('')}</div>
+<div class="card"><h3>Weekly revision</h3>${['Redo one lab from memory','Explain one topic aloud in English','Revise wrong answers','Solve 3 DSA problems','Push notes to GitHub'].map((x,i)=>box('r'+day(mon)+i,x)).join('')}</div></div>
+<div class="card"><h3>Backup and report</h3><button data-a="export">Export progress</button> <button data-a="print">Print report</button> <button data-a="reset">Reset progress</button><p><label>Import a backup <input type="file" id="imp" accept=".json"></label></p><small>${ok?'Saved here and synced to your account when you are signed in.':'This browser is blocking storage, so export before closing.'}</small></div>`},
+Roadmap(){return'<h1>12-month roadmap</h1><p>Study topics in the order shown. Tick one only after you can meet its completion check.</p>'+P.map((p,i)=>`<h2>Months ${p[1]}: ${p[0]}</h2><div class="card">Phase prerequisite: ${p[2]}<br>Mini-project: ${p[3]}<br>Phase exit check: ${p[4]}</div>`+all.map((t,j)=>t.p!=i?'':`<details><summary>${st.done['t'+j]?'✓ ':''}${t.n}</summary><p>${t.c}.</p><p><b>Why it matters:</b> ${t.w}.<br><b>Before this:</b> ${j&&all[j-1].p==i?all[j-1].n:p[2]}.<br><b>Exercise:</b> ${t.e}.<br><b>Mini-project:</b> Turn the exercise into a short GitHub write-up or script.<br><b>Assess yourself:</b> Do the exercise again without notes. What failed, and why?<br><b>Interview:</b> Explain ${t.n}. What can go wrong and how do you prevent it?<br><b>Complete when:</b> you can do the exercise and explain it in 2 minutes.</p>${box('t'+j,'Completed')}</details>`).join('')).join('')},
+Schedule(){let m=0;return'<h1>Your 3-hour day</h1>'+tb(['Minutes','Activity','Length'],S.map(s=>[`${m}–${m+=s[1]}`,s[0],s[1]+' min']))+'<h2>Week</h2>'+tb(['Day','Focus'],L(`Monday|New concept and lab
+Tuesday|Lab and Python
+Wednesday|New concept and DSA (Java)
+Thursday|Lab and databases or OS
+Friday|Project build
+Saturday|Project test, weekly quiz, mock interview
+Sunday|Rest, or light revision only`))},
+Resources(){return'<h1>Resources</h1><p>Listed in suggested order. Cost notes and links were not checked live, so confirm on each site.</p><div class="grid">'+R.map(r=>`<div class="card"><h3><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></h3>${r[2]}<br><small>Phase ${r[3]}. ${r[4]}.</small></div>`).join('')+'</div>'},
+Projects(){return'<h1>Projects</h1>'+J.map((j,i)=>`<details><summary>${j[0]}</summary><p><b>Objective:</b> show you can build, test and secure it.<br><b>Difficulty:</b> ${j[1]}. <b>Time:</b> ${j[2]}.<br><b>Skills:</b> ${j[3]}.</p><ol>${j[4].split('; ').map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Testing:</b> ${j[5]}.<br><b>Output:</b> ${j[6]}.<br><b>README:</b> problem, architecture, setup, threat model, tests, findings and fixes, limits.<br><b>Portfolio:</b> no secrets, screenshots, 2-minute demo, clear commit history.</p>${box('p'+i,'Project completed')}</details>`).join('')},
+Interview(){return`<h1>Mock interview</h1><p>${IQ.length} questions, including HR, scenarios, coding and projects. Feedback checks length and key words; it cannot judge correctness.</p><div class="card"><h3 id="iq"></h3><textarea id="ans" aria-label="Your answer"></textarea><p><button data-a="fb">Get feedback</button> <button data-a="next">Next question</button></p><p id="fb"></p></div><details><summary>Browse all questions</summary><ol>${IQ.map(x=>`<li>${x.q}</li>`).join('')}</ol></details>`},
+Careers(){return'<h1>Careers and certifications</h1>'+C.map(c=>`<details><summary>${c[0]}</summary><p><b>Skills:</b> ${c[1]}<br><b>Work:</b> ${c[2]}<br><b>Entry portfolio:</b> ${c[3]}<br><b>Advanced:</b> ${c[4]}<br><b>Certifications:</b> ${c[5]}</p></details>`).join('')+'<h2>Certification levels</h2>'+tb(['Level','Options'],[['Beginner','Security+, eJPT, AWS Cloud Practitioner'],['Intermediate','PNPT, BSCP, AWS Solutions Architect Associate'],['Advanced','OSCP, AWS Certified Security – Specialty, CSSLP (needs experience)']])+'<p>Costs, eligibility and exam formats change. Check official sites.</p><h2>India salary guide</h2>'+tb(['Experience','Rough annual range'],[['Entry','₹4–10 lakh'],['2–5 years','₹10–22 lakh'],['6+ years','₹22–45 lakh or more']])+'<p>Unverified estimates that vary by city, employer and skill. Nothing here guarantees a job or salary. Entry AppSec roles are competitive, so also consider developer, SOC or internship routes.</p>'},
+Safety(){return`<h1>Safe lab rules</h1><ul><li>Test only your own systems, training platforms, or targets with written permission.</li><li>Run vulnerable VMs in VirtualBox on a host-only network, never exposed to the internet.</li><li>Run Juice Shop bound to localhost: <code>docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop</code></li><li>Take snapshots, use fake data, and set cloud budget alerts.</li></ul>`}};
+let qi=0;
+const $=id=>document.getElementById(id);
+function show(keep){const h=location.hash.slice(1),k=V[h]?h:'Dashboard',open=keep?[...document.querySelectorAll('details')].map(d=>d.open):[],y=scrollY;
+$('nav').innerHTML=Object.keys(V).map(n=>`<a href="#${n}" class="${n==k?'on':''}">${n}</a>`).join('')+'<button data-a="theme">Theme</button>';
+$('app').innerHTML=V[k]();document.querySelectorAll('details').forEach((d,i)=>d.open=!!open[i]);
+if(k=='Interview')$('iq').textContent=IQ[qi].q;scrollTo(0,keep?y:0)}
+addEventListener('hashchange',()=>show());
+addEventListener('change',e=>{const t=e.target;if(t.dataset.k){st.done[t.dataset.k]=t.checked;save();show(true)}
+if(t.id=='imp'&&t.files[0])t.files[0].text().then(x=>{const o=JSON.parse(x);if(!valid(o))throw 0;st=o;save();show();alert('Progress imported.')}).catch(()=>alert('That file is not a valid progress backup.'))});
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a=='theme'){const r=document.documentElement;r.dataset.theme=r.dataset.theme=='light'?'':'light'}
+if(a=='log'){const m=+$('min').value;if(m>0&&m<=600){st.log[day()]=(st.log[day()]||0)+m;save();show(true)}}
+if(a=='print')print();
+if(a=='reset'&&confirm('Erase all progress? This cannot be undone.')){st={done:{},log:{},tests:[]};save();show()}
+if(a=='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));l.download='cyber_progress.json';l.click()}
+if(a=='grade'){const c=Q.map((_,i)=>document.querySelector(`[name=q${i}]:checked`));if(c.includes(null)){$('res').textContent='Answer every question first.';return}
+const s=Math.round(100*c.filter(x=>x.value=='1').length/Q.length);Q.forEach((_,i)=>$('x'+i).hidden=false);$('res').textContent=`Score: ${s}%`;if(!b.dataset.saved){st.tests.push({n:day(),s});b.dataset.saved=1;save()}}
+if(a=='next'){qi=(qi+1+Math.floor(Math.random()*(IQ.length-1)))%IQ.length;$('iq').textContent=IQ[qi].q;$('ans').value='';$('fb').textContent=''}
+if(a=='fb'){const t=$('ans').value.trim(),n=t?t.split(/\s+/).length:0;if(!n){$('fb').textContent='Type an answer first.';return}
+const keys=[...new Set((IQ[qi].a.toLowerCase().match(/[a-z]{5,}/g)||[]))],hit=keys.filter(k=>t.toLowerCase().includes(k));
+$('fb').textContent=`${n} words. ${n<40?'Add an example and a fix.':n>200?'Shorten to about 2 minutes.':'Good length.'} Key words used: ${hit.length}/${keys.length}. Compare with: ${IQ[qi].a}`}});
+show();
+</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+</body>
+</html>
